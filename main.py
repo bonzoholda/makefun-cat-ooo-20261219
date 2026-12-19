@@ -16,6 +16,9 @@ TEXT = (
 # The gate: exactly one line of UTF-8 text, 1 to 200 characters.
 assert 1 <= len(TEXT) <= 200
 assert "\n" not in TEXT
+# The reply must read as an auto-reply and keep its punchline last.
+assert TEXT.startswith("Auto-reply:")
+assert TEXT.endswith("answered never.")
 
 
 def main() -> None:
